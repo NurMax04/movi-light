@@ -1,0 +1,38 @@
+.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:94dvh;background:#fff;color:var(--ink);border-radius:10px 10px 0 0;overflow:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgba(4,34,38,.72)}
+.sheet[open]{animation:rise .38s var(--ease)}
+.vt .sheet[open]{animation:none}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet-pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#D8D3CD}
+.sheet-pics::-webkit-scrollbar{display:none}
+.sheet-pics img{flex:0 0 100%;width:100%;aspect-ratio:4/5;max-height:62dvh;object-fit:cover;scroll-snap-align:center}
+.sheet-pics.wide img{aspect-ratio:1.64}
+.dots{display:flex;justify-content:center;gap:0;margin-top:6px}
+.dots button{width:32px;height:32px;display:grid;place-items:center}
+.dots button::before{content:"";width:16px;height:5px;border-radius:2px;background:var(--line);transition:background-color .2s}
+.dots [aria-current=true]::before{background:var(--teal)}
+.sheet-x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:5px;background:#fff;display:grid;place-items:center}
+.sheet-x svg{width:20px;height:20px}
+.sheet-body{padding:18px var(--pad) 0}
+.sheet h2{font-size:24px;line-height:1.12}
+.sheet .price{font-size:20px;margin-top:8px}
+.sheet .price.q{font-size:16px}
+.sheet .price s{font-size:16px}
+.sheet-text{margin-top:10px}
+.params{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 18px}
+.params dt{color:var(--soft)}
+.params dd{margin:0}
+.sheet-link{display:inline-block;margin-top:14px;padding:6px 0;color:var(--teal-btn)}
+.sheet-go{position:sticky;bottom:0;background:#fff;display:flex;gap:8px;padding:12px var(--pad) calc(14px + env(safe-area-inset-bottom));margin:6px calc(var(--pad)*-1) 0}
+.sheet-go .btn-main{flex:1}
+@media(min-width:900px){
+  .sheet{margin:auto;max-width:940px;border-radius:8px}
+  .sheet-in{display:grid;grid-template-columns:1.05fr 1fr}
+  .sheet-in.wide{grid-template-columns:1fr}
+  .sheet-pics img{max-height:none}.sheet-in.wide img{max-height:56vh}
+  .sheet-body{padding:30px 28px 0;display:flex;flex-direction:column}
+  .sheet-go{margin-top:auto}.sheet h2{font-size:30px;padding-right:40px}
+}
+::view-transition-group(shot){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-old(shot),::view-transition-new(shot){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}

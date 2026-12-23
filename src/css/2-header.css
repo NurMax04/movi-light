@@ -1,0 +1,9 @@
+.top{position:sticky;top:0;z-index:20;background:#fff}
+.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{margin-right:auto;border-radius:4px}
+.logo svg{height:40px;width:auto}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;padding:10px 0}
+.nav a:hover{color:var(--teal-btn)}
+.top .btn{min-height:44px;padding:0 14px;font-size:15px}
+@media(min-width:900px){.nav{display:flex}.top .wrap{height:72px}.logo svg{height:46px}}

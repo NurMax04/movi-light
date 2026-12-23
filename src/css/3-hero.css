@@ -1,0 +1,42 @@
+/* Бөлме: логоның үш жолағы пішіндес үш терезе. Екі polygon-ның нүкте саны бірдей болуы керек. */
+.hero{padding-top:14px}
+.hero h1{font-size:min(11.6vw,54px);position:relative;z-index:1}
+.hero h1 span{display:block}
+.room{
+  --mark:polygon(30% 49.4%,38.4% 53.3%,38.4% 65.1%,30% 61.1%,43.8% 61%,43.8% 50.3%,35% 45.4%,39% 43.1%,52.2% 49.9%,52.2% 65.1%,57.5% 60.8%,57.5% 47.1%,44.8% 40.4%,48.8% 38.2%,65.8% 46.9%,65.8% 65.1%,57.5% 60.8%,52.2% 65.1%,43.8% 61%,30% 61.1%);
+  --windows:polygon(0 33%,31.4% 48.7%,31.4% 100%,0 100%,33.2% 100%,33.2% 30.3%,14% 20.5%,20% 16.5%,65.4% 39.2%,65.4% 100%,67.2% 100%,67.2% 20.3%,51% 12%,57% 7.2%,100% 29.5%,100% 100%,67.2% 100%,65.4% 100%,33.2% 100%,0 100%);
+  position:relative;aspect-ratio:4/5;margin-top:-17.5%;overflow:hidden;background:#cdbcab;
+  clip-path:var(--windows);animation:open 1.25s .1s cubic-bezier(.72,0,.16,1) backwards
+}
+.room img{width:100%;height:100%;object-fit:cover}
+.room i{position:absolute;inset:0;pointer-events:none}
+.room-night{background:#0A2F3D;mix-blend-mode:multiply;opacity:0;transition:opacity .35s;animation:light-on 2s .1s linear backwards}
+.room-glow{background:radial-gradient(46% 26% at 50% 53%,rgba(255,214,150,.75),rgba(255,214,150,0) 100%);mix-blend-mode:soft-light;transition:opacity .35s}
+.room-teal{background:var(--teal);opacity:0;animation:teal-off 1.25s .1s ease-in backwards}
+.room.off .room-night{opacity:.9}
+.room.off .room-glow{opacity:0}
+@keyframes open{0%,20%{clip-path:var(--mark)}100%{clip-path:var(--windows)}}
+@keyframes teal-off{0%,30%{opacity:1}74%,100%{opacity:0}}
+@keyframes light-on{0%,66%{opacity:.9}68%{opacity:.25}72%{opacity:.8}80%{opacity:.75}84%{opacity:.1}88%{opacity:.4}100%{opacity:0}}
+/* Жіп: логоның бір жолағы тұтқа болып тұр */
+.cord{position:absolute;top:0;right:4%;width:72px;height:53%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:grab;touch-action:none;transform:translateY(var(--pull,0));transition:transform .5s cubic-bezier(.3,2.2,.4,1)}
+.cord.held{transition:none;cursor:grabbing}
+.cord::before{content:"";width:2px;flex:1;margin-top:-60px;background:#8A6A2C}
+.cord svg{width:26px;height:auto;filter:drop-shadow(0 3px 4px rgba(40,25,5,.3))}
+.cord span{font-size:13px;line-height:1;margin-top:8px;color:#4A3B28;transition:color .35s}
+.off .cord span{color:#fff}
+.cord:focus-visible{outline-offset:-4px}
+.hero-say{padding-top:16px}
+.hero-say p{max-width:38ch;font-size:17px}
+.hero-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero-go .btn{flex:1 1 auto;padding:0 12px}
+@media(max-width:739px) and (max-height:700px){.room{aspect-ratio:1}}
+@media(min-width:740px){
+  .hero .wrap{display:grid;grid-template-columns:1fr min(46vw,calc((100vh - 110px)*.8),600px);grid-template-rows:auto 1fr;column-gap:40px}
+  .hero h1{font-size:clamp(44px,6.5vw,88px);padding-top:3vh}
+  .room{grid-column:2;grid-row:1/3;margin-top:0}
+  .hero-say{align-self:end;padding-bottom:12px}
+  .hero-say p{font-size:20px}
+  .hero-go{margin-top:26px}
+  .hero-go .btn{flex:none;min-height:56px;padding:0 28px}
+}

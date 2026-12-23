@@ -1,0 +1,34 @@
+/* Түстер логодан: көкжасыл жолақ, күңгірт қара жазу, ақ фон. Сары тек жарықтың өзіне арналған. */
+@font-face{font-family:Movi;src:url(fonts/display.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Flex;src:url(fonts/text.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Flex;src:url(fonts/text-bold.woff2) format("woff2");font-weight:650;font-display:swap}
+/* Қаріп келгенше секірмеу үшін өлшемі келтірілген қосалқы қаріп */
+@font-face{font-family:MoviF;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:112%;ascent-override:83%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:FlexF;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular");size-adjust:102%;ascent-override:91%;descent-override:24%;line-gap-override:0%}
+:root{
+  --teal:#038592;--teal-btn:#02737E;--teal-deep:#063A40;--ink:#303033;--soft:#5B6366;
+  --mist:#E8F2F3;--line:#CFDEE0;--lamp:#FFD28C;
+  --display:Movi,MoviF,sans-serif;--text:Flex,FlexF,sans-serif;
+  --pad:16px;--ease:cubic-bezier(.3,.9,.3,1)
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:124px}
+body{font:400 16px/1.45 var(--text);color:var(--ink);background:#fff;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,7.6vw,52px)}
+b,strong{font-weight:650}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:5px;font-weight:650;text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:21px;height:21px;flex:none}
+.btn-main{background:var(--teal-btn);color:#fff}
+.btn-main:hover{background:#015F68}
+.btn-line{box-shadow:inset 0 0 0 2px var(--teal-btn);color:var(--teal-btn)}
+.btn-line:hover{background:var(--mist)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:900px){:root{--pad:32px}html{scroll-padding-top:140px}}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{t.title}}</title>
+<meta name="description" content="{{t.desc}}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="{{t.og_title}}">
+<meta property="og:description" content="{{t.og_desc}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{site}}img/og.jpg">
+<link rel="canonical" href="{{site}}{{path}}">
+<link rel="alternate" hreflang="kk" href="{{site}}">
+<link rel="alternate" hreflang="ru" href="{{site}}ru/">
+<link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{base}}img/hero-480.avif 480w,{{base}}img/hero-720.avif 720w,{{base}}img/hero-1122.avif 1122w" imagesizes="(min-width:900px) 600px,calc(100vw - 32px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="{{base}}fonts/display.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{base}}fonts/text.woff2" crossorigin>
+<style>{{css}}</style>
+<script>{{boot}}</script>
+<script src="app.js?v={{jsv}}" defer></script>
+<script type="application/ld+json">{{ld}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#bas">{{logo}}</a>
+  <nav class="nav" aria-label="{{t.nav}}"><a href="#katalog">{{t.catalog}}</a><a href="#rezhim">{{t.nav_modes}}</a><a href="#duken">{{t.nav_store}}</a></nav>
+  <div class="lang" role="group" aria-label="Тіл / Язык">{{langs}}</div>
+  <a class="btn btn-main" href="https://wa.me/{{phone}}">{{wa}}WhatsApp</a>
+</div></header>
+
+<main id="bas">
+<section class="hero"><div class="wrap">
+  <h1><span>{{t.h1_1}} </span><span>{{t.h1_2}} </span><span>{{t.h1_3}}</span></h1>
+  <div class="room" id="room">
+    <picture><source type="image/avif" srcset="{{base}}img/hero-480.avif 480w,{{base}}img/hero-720.avif 720w,{{base}}img/hero-1122.avif 1122w" sizes="(min-width:900px) 600px,calc(100vw - 32px)"><img src="{{base}}img/hero.webp" width="720" height="900" alt="{{t.hero_alt}}" fetchpriority="high"></picture>
+    <i class="room-night"></i><i class="room-glow"></i><i class="room-teal"></i>
+    <button class="cord" id="cord" type="button" aria-pressed="true" aria-label="{{t.cord}}"><svg viewBox="0 0 116 274" aria-hidden="true"><path fill="#038592" d="M0 0l116 68v206L0 204z"/></svg><span aria-hidden="true">{{t.pull}}</span></button>
+  </div>
+  <div class="hero-say">
+    <p>{{t.say}}</p>
+    <div class="hero-go"><a class="btn btn-main" href="#katalog">{{t.go_catalog}}</a><a class="btn btn-line" href="https://wa.me/{{phone}}">{{t.go_wa}}</a></div>
+  </div>
+</div></section>
+
+<section class="catalog" id="katalog">
+  <div class="wrap"><h2>{{t.catalog}}</h2></div>
+  <div class="chips"><ul aria-label="{{t.types}}">{{chips}}</ul></div>
+  <div class="wrap">
+    <p class="sr" id="found" role="status"></p>
+    <ul class="grid" id="grid">
+{{cards}}
+<li class="ask"><p>{{t.ask}}</p><a class="btn btn-main" href="https://wa.me/{{phone}}?text={{ask}}">{{t.ask_btn}}</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes" id="rezhim" data-mode="mid"><div class="wrap">
+  <div class="modes-say">
+    <h2>{{t.modes_h}}</h2>
+    <p>{{t.modes_p}}</p>
+  </div>
+  <div class="modes-pic"><picture><source type="image/avif" srcset="{{base}}img/c/white-balls-360.avif 360w,{{base}}img/c/white-balls-560.avif 560w,{{base}}img/c/white-balls-720.avif 720w" sizes="(min-width:900px) 580px,calc(100vw - 32px)"><img src="{{base}}img/c/white-balls.webp" width="560" height="700" loading="lazy" decoding="async" alt="{{t.modes_alt}}"></picture><i class="warm"></i><i class="cold"></i></div>
+  <div class="modes-set">
+    <div class="bars">
+      <button type="button" data-set="warm" aria-pressed="false" style="--c:#FFBE6B"><svg viewBox="0 0 100 150" aria-hidden="true"><path d="M0 52l100 58v40H0z"/></svg>{{t.warm}}</button>
+      <button type="button" data-set="mid" aria-pressed="true" style="--c:#FFF1DA"><svg viewBox="0 0 100 150" aria-hidden="true"><path d="M0 24l100 58v68H0z"/></svg>{{t.mid}}</button>
+      <button type="button" data-set="cold" aria-pressed="false" style="--c:#BFDFFF"><svg viewBox="0 0 100 150" aria-hidden="true"><path d="M0 -4l100 58v96H0z"/></svg>{{t.cold}}</button>
+    </div>
+    <button class="btn" type="button" data-open="white-balls">{{t.modes_btn}}</button>
+  </div>
+</div></section>
+
+<section class="store" id="duken"><div class="wrap">
+  <picture><source type="image/avif" srcset="{{base}}img/store-400.avif 400w,{{base}}img/store-800.avif 800w" sizes="(min-width:900px) 580px,calc(100vw - 32px)"><img class="store-pic" src="{{base}}img/store.webp" width="800" height="896" loading="lazy" decoding="async" alt="{{t.store_alt}}"></picture>
+  <div>
+    <h2>{{t.store_h}}</h2>
+    <dl class="facts">
+      <div><dt>{{t.addr_t}}</dt><dd>{{t.addr}}</dd></div>
+      <div><dt>{{t.hours_t}}</dt><dd>{{t.hours}} <span class="now" id="now"></span></dd></div>
+      <div><dt>{{t.phone_t}}</dt><dd><a href="tel:+{{phone}}">{{phone_h}}</a></dd></div>
+      <div><dt>{{t.also_t}}</dt><dd>{{t.also}}</dd></div>
+    </dl>
+    <div class="store-go">{{map}}<a class="btn btn-line" href="https://www.instagram.com/movi_light/" rel="noopener">Instagram</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><a class="logo" href="#bas">{{logo}}</a><a href="tel:+{{phone}}">{{phone_h}}</a><a href="https://www.instagram.com/movi_light/" rel="noopener">@movi_light</a></div></footer>
+
+<aside class="picked" id="picked" aria-label="{{t.picked}}"><div><p id="picked-n" role="status"></p><button class="clear" id="picked-x" type="button" aria-label="{{t.clear}}">{{x}}</button><a class="btn" id="picked-go" href="https://wa.me/{{phone}}">{{t.ask_price}}</a></div></aside>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name"></dialog>
+</body>
+</html>

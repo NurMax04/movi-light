@@ -1,0 +1,19 @@
+/* Үш режим: логоның үш жолағы үш ауыстырғышқа айналды */
+.modes{margin-top:84px;background:var(--teal-deep);color:#fff}
+.modes .wrap{display:grid;gap:24px;padding-block:52px}
+.modes p{margin-top:12px;max-width:44ch;color:#D5E6E8}
+.modes-pic{position:relative;overflow:hidden;border-radius:5px;aspect-ratio:1/1;background:#2A2522}
+.modes-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.modes-pic i{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.modes-pic .warm{background:#FFC685;mix-blend-mode:multiply}
+.modes-pic .cold{background:#BEDDFF;mix-blend-mode:multiply}
+.modes[data-mode=warm] .warm,.modes[data-mode=cold] .cold{opacity:1}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin-top:4px}
+.bars button{display:grid;gap:10px;text-align:left;line-height:1.2;min-height:44px}
+.bars svg{width:100%;height:auto;overflow:visible}
+.bars path{fill:#0F555C;transition:fill .35s}
+.bars button:hover path{fill:#17707A}
+.bars [aria-pressed=true]{font-weight:650}
+.bars [aria-pressed=true] path{fill:var(--c)}
+.modes .btn{background:#fff;color:var(--teal-deep);margin-top:26px}
+@media(min-width:900px){.modes{margin-top:120px}.modes .wrap{grid-template-columns:1fr 1fr;gap:0 64px;padding-block:80px}.modes-pic{order:-1;grid-row:1/3}.modes-say{align-self:end}.modes-set{align-self:start}.bars{max-width:420px;margin-top:28px}}
