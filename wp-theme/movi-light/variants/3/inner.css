@@ -1,0 +1,5 @@
+.card .name{font:400 23px/1.12 var(--h);letter-spacing:-.01em}
+.grid{gap:40px 14px}
+.cat h1{font-size:clamp(62px,17vw,170px);line-height:.95}
+.store-pic{padding:0 var(--pad)}
+@media(min-width:900px){.card .name{font-size:30px}.grid{gap:80px 26px}.store-pic{padding-right:0}}

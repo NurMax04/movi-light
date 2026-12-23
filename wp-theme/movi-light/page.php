@@ -1,0 +1,1 @@
+<?php get_header(); if (is_page('baylanys')) { ?><section class="store page-store"><?php get_template_part('parts/store'); ?></section><section class="size"><?php get_template_part('parts/size'); ?></section><?php } else { the_post(); ?><article class="plain"><h1><?php the_title(); ?></h1><?php the_content(); ?></article><?php } get_footer();

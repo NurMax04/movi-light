@@ -1,0 +1,11 @@
+/* 2. Ақ зал: күндізгі жарық шоурум, логоның көкжасылы */
+@font-face{font-family:On;src:url(~assets/fonts/onest.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:On;src:url(~assets/fonts/onest-b.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:FB;src:local("Arial"),local("Roboto");size-adjust:103%;ascent-override:94%;descent-override:29%;line-gap-override:0%}
+:root{--bg:#FBFCFC;--fg:#17292C;--soft:#5A6B6E;--line:#D5E0E1;--line2:#9DB2B5;--panel:#E6F0F0;--ph:#E4EBEB;--btn:#02737E;--btn2:#038592;--btn-fg:#fff;--accent:#02737E;--tag:#02737E;--tag-fg:#fff;--lamp:#FFCF80;--floor:#DCE8E8;--bar:#17292C;--bar-fg:#fff;
+--h:On,FB,sans-serif;--t:On,FB,sans-serif;--hw:600;--ls:-.035em;--h1:clamp(46px,13vw,108px);--h2:clamp(34px,9.6vw,72px);--r:22px;--rb:99px;--pad:20px;--e:cubic-bezier(.2,.8,.2,1)}
+.logo g:first-child{fill:#038592}
+.top{background:#FBFCFC}
+.foot{background:var(--panel)}
+.size{background:var(--panel)}
+@media(min-width:900px){:root{--pad:56px}}

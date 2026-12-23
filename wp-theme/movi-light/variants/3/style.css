@@ -1,0 +1,13 @@
+/* 3. Салон: Instagram посттарындағы жылы қабырға түсі, антиква тақырып */
+@font-face{font-family:Ser;src:url(~assets/fonts/serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Comm;src:url(~assets/fonts/comm.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Comm;src:url(~assets/fonts/comm-b.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:SB;src:local("Times New Roman"),local("Noto Serif");size-adjust:112%;ascent-override:95%;descent-override:26%;line-gap-override:0%}
+:root{--bg:#D3C4B4;--fg:#2B1B11;--soft:#5E4736;--line:#B5A190;--line2:#8A715D;--panel:#C5B3A1;--ph:#BFAE9D;--btn:#3A2416;--btn2:#54361F;--btn-fg:#FBEEDC;--accent:#0A5A62;--tag:#3A2416;--tag-fg:#FBEEDC;--lamp:#FFD08A;--floor:#BCA993;--bar:#2B1B11;--bar-fg:#FBEEDC;--pick:#F4E9DC;
+--h:Ser,SB,serif;--t:Comm,Arial,sans-serif;--hw:400;--ls:-.02em;--h1:clamp(50px,14vw,124px);--h2:clamp(40px,11vw,88px);--r:8px;--rb:99px;--pad:20px;--e:cubic-bezier(.2,.8,.2,1)}
+.logo g:first-child{fill:#0A6A74}
+.top{background:var(--bg)}
+.foot{background:var(--fg);color:#F3E4D2}
+.foot .logo g:first-child{fill:#2FA7B3}
+.picked .btn{background:#FBEEDC;color:#2B1B11}
+@media(min-width:900px){:root{--pad:60px}}

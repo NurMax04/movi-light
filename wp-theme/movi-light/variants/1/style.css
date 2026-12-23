@@ -1,0 +1,12 @@
+/* 1. Хрусталь: кешкі бөлме, жалғыз жарық көзі люстраның өзі */
+@font-face{font-family:Flare;src:url(~assets/fonts/flare.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Comm;src:url(~assets/fonts/comm.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Comm;src:url(~assets/fonts/comm-b.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:FB;src:local("Arial"),local("Roboto");size-adjust:101%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+:root{--bg:#14100D;--fg:#F6EFE6;--soft:#B9ADA0;--line:#4A4139;--line2:#7A6D60;--panel:#28221D;--ph:#2B2520;--btn:#F3D9AE;--btn2:#FFE9C6;--btn-fg:#221A12;--accent:#F3D9AE;--tag:#F3D9AE;--tag-fg:#221A12;--lamp:#FFD28C;--floor:#3A322B;--bar:#F6EFE6;--bar-fg:#14100D;
+--h:Flare,FB,serif;--t:Comm,FB,sans-serif;--hw:300;--ls:-.018em;--h1:clamp(50px,14vw,120px);--h2:clamp(38px,10.4vw,84px);--r:14px;--rb:12px;--pad:20px;--e:cubic-bezier(.2,.8,.2,1)}
+.logo g:first-child{fill:#17A9B8}
+.top{background:linear-gradient(#14100Dd9,#14100D00)}
+.picked .btn{background:var(--bg);color:var(--fg)}
+.foot{border-top:1px solid var(--line)}
+@media(min-width:900px){:root{--pad:56px}}

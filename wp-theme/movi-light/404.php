@@ -1,0 +1,1 @@
+<?php get_header(); ?><section class="plain"><h1><?php movi_e('nf_h'); ?></h1><p><?php movi_e('nf_p'); ?></p><p><a class="btn" href="<?php echo esc_url(movi_url('/katalog/')); ?>"><?php movi_e('go_catalog'); ?></a></p></section><?php get_footer();
