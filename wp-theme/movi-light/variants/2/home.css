@@ -3,31 +3,31 @@
 .top{--soft:#33464A;z-index:31;background:none;transition:background-color .4s}
 .past .top,.menu-on .top{background:#FBFCFCF2}
 .gate-room{position:absolute;inset:0;clip-path:polygon(5% 62%,34% 72%,34% 98%,5% 98%,36% 98%,36% 53%,66% 64%,66% 98%,68% 98%,68% 45%,95% 55%,95% 98%);background:#CDBCAB}
-.gate-room img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;transform:translate(var(--dx,0),var(--dy,16%)) scale(var(--z,1.12));transform-origin:50% 70%}
-.dusk{position:absolute;inset:0;background:#17353D;mix-blend-mode:multiply;opacity:var(--dusk,0)}
+.gr{position:absolute;inset:0;will-change:transform;transform-origin:50% 70%}
+.gate-room img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+/* Ақ қабырға: логоның үш терезесі ойылған бір қабат. Скролл оны тек үлкейтеді, телефон қайта салмайды */
+.gate-wall{position:absolute;inset:0;width:100%;height:100%;max-width:none;will-change:transform;pointer-events:none}
+.gate.ready .gate-room{clip-path:none}
 .gate-say{position:absolute;left:var(--pad);right:var(--pad);top:84px;will-change:transform,opacity}
 .gate-say h1{font-size:clamp(40px,11.6vw,104px);line-height:1}
 .gate-say p{margin-top:14px;max-width:34ch;color:var(--soft)}
 .gate-say .acts{margin-top:18px}.gate-say .btn{flex:none}
-.gate-in-say{position:absolute;left:var(--pad);right:var(--pad);top:92px;color:#2C1F16;opacity:0;visibility:hidden}
+.gate-in-say{will-change:transform,opacity;position:absolute;left:var(--pad);right:var(--pad);top:92px;color:#2C1F16;opacity:0;visibility:hidden}
 .gate-in-say h2{font-size:clamp(50px,14.6vw,132px)}
 .gate-in-say p{margin-top:12px;max-width:36ch}
 .gate-in-say .btn{flex:none}.gate-in-say .acts{margin-top:18px}
 /* Көрме залы: қабырғалары қозғалмайды, төбедегі жарық жолақтары мен суреттер CSS 3D-мен жақындайды */
 .hall{height:calc(var(--n)*58vh + 130vh);--gap:640px;--lead:170px;--w:64vw}
 .hall-in{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;perspective:640px;perspective-origin:50% 44%;background:#fff}
-.wall{position:absolute;inset:0}
-.wall:nth-of-type(1){clip-path:polygon(0 0,100% 0,54% 40.5%,46% 40.5%);background:linear-gradient(#E3EBEB,#FBFDFD 40%)}
-.wall:nth-of-type(2){clip-path:polygon(0 0,46% 40.5%,46% 48%,0 100%);background:linear-gradient(90deg,#E9F0F0,#FDFEFE 46%)}
-.wall:nth-of-type(3){clip-path:polygon(100% 0,54% 40.5%,54% 48%,100% 100%);background:linear-gradient(270deg,#DCE7E7,#FBFDFD 46%)}
-.wall:nth-of-type(4){clip-path:polygon(0 100%,46% 48%,54% 48%,100% 100%);background:linear-gradient(0deg,#B9CBCD,#E9F0F0 34%,#FDFEFE 52%)}
+.hall-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .hall h2{position:absolute;left:var(--pad);right:var(--pad);top:84px;z-index:3;will-change:opacity}
 .world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .world>*{position:absolute;left:50%;top:44%}
 .lamp,.shine{width:46vw;height:210px;margin:-105px 0 0 -23vw;pointer-events:none}
-.lamp{background:#fff;border-radius:10px;box-shadow:0 0 0 2px #C9D8D9,0 0 60px 24px #fff;transform:translate3d(0,-43.5vh,calc(var(--i)*var(--gap)*-1 - 60px)) rotateX(90deg)}
-.shine{background:linear-gradient(90deg,#fff0,#fff 30% 70%,#fff0);opacity:.7;transform:translate3d(0,55vh,calc(var(--i)*var(--gap)*-1 - 60px)) rotateX(90deg)}
-.frame{width:var(--w);margin:calc(var(--w)*-.66) 0 0 calc(var(--w)*-.5);text-decoration:none;text-align:center;will-change:opacity}
+.lamp{background:#fff;border-radius:10px;border:2px solid #D3DFE0;will-change:transform;transform:translate3d(0,-43.5vh,calc(var(--i)*var(--gap)*-1 - 60px)) rotateX(90deg)}
+.shine{will-change:transform;background:linear-gradient(90deg,#fff0,#fff 30% 70%,#fff0);opacity:.7;transform:translate3d(0,55vh,calc(var(--i)*var(--gap)*-1 - 60px)) rotateX(90deg)}
+.frame,.end{will-change:transform,opacity}
+.frame{width:var(--w);margin:calc(var(--w)*-.66) 0 0 calc(var(--w)*-.5);text-decoration:none;text-align:center}
 .frame::before{content:"";position:absolute;left:22%;right:22%;bottom:100%;height:60vh;border-inline:1.5px solid #9DB0B2;z-index:-1}
 .frame span{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--ph);box-shadow:0 44px 46px -30px #17292C80}
 .frame img{width:100%;height:100%;object-fit:cover}
@@ -46,9 +46,9 @@
 .modes{padding:0 var(--pad) 96px;display:grid;gap:30px}
 .m-pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1}
 .m-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.m-pic i{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;transition:opacity .5s}
+.m-pic i{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .warm{background:#FFC27C}.cold{background:#B8D9FF}
-[data-mode=warm] .warm,[data-mode=cold] .cold{opacity:1}
+[data-mode=warm] .warm,[data-mode=cold] .cold{opacity:1;visibility:visible;transition:opacity .5s}
 .m-say h2{font-size:var(--h2)}
 .m-say p{margin-top:14px;max-width:44ch;color:var(--soft)}
 .m-set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin-top:22px;max-width:380px}
@@ -73,4 +73,4 @@
   .modes{grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding-bottom:150px}
   .store{padding:0 0 0 24px;margin:140px 0}.store-say{padding:0 var(--pad) 0 80px}
 }
-@media(prefers-reduced-motion:reduce){.hall{height:auto}.hall-in{position:static;height:auto;perspective:none;padding:90px var(--pad)}.hall h2{position:static}.world{position:static;transform:none!important;display:grid;grid-template-columns:1fr 1fr;gap:20px}.world>*{position:static;transform:none!important;width:auto;margin:0;max-width:none;opacity:1!important}.lamp,.shine,.wall,.frame::before{display:none}.end{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.hall{height:auto}.hall-in{position:static;height:auto;perspective:none;padding:90px var(--pad)}.hall h2{position:static}.world{position:static;transform:none!important;display:grid;grid-template-columns:1fr 1fr;gap:20px}.world>*{position:static;transform:none!important;width:auto;margin:0;max-width:none;opacity:1!important}.lamp,.shine,.hall-bg,.frame::before{display:none}.end{grid-column:1/-1}}

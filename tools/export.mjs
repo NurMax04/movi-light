@@ -17,7 +17,6 @@ const fix = (h, v) => h
   .replace(/(property="og:image" content=")\//g, `$1https://nurmax04.github.io/`)
   .replace(new RegExp(E, 'g'), encodeURIComponent(`${LIVE}/${v}`)).replace(new RegExp(W, 'g'), `${BASE}/${v}`);
 for (const v of only ? [only] : ['1', '2', '3']) {
-  await fs.rm(`${ROOT}/${v}`, { recursive: true, force: true });
   const jobs = pages.flatMap(p => [p, '/ru' + p]);
   await pool(jobs, 4, async p => save(`${ROOT}/${v}${p}index.html`, fix(await (await get(WP + p, { headers: { 'X-Variant': v } })).text(), v)));
   console.log(`${v}-нұсқа: ${jobs.length} бет`);

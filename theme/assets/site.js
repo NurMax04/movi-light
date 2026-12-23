@@ -6,11 +6,14 @@
   window.movi = {
     $, $$, calm, clamp: (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease: t => t * t * (3 - 2 * t),
     track(el, fn) {
-      let on = false, tick = 0;
-      const run = () => { tick = 0; const r = el.getBoundingClientRect(), room = r.height - innerHeight; fn(room > 0 ? movi.clamp(-r.top / room) : 0, r); };
+      let on = false, tick = 0, top = 0, room = 1, was = -1;
+      const root = document.documentElement;
+      const fit = () => { const r = el.getBoundingClientRect(); top = r.top + scrollY; room = Math.max(1, r.height - root.clientHeight); was = -1; ask(); };
+      const run = () => { tick = 0; const p = movi.clamp((scrollY - top) / room); if (p !== was) { was = p; fn(p); } };
       const ask = () => { if (!tick) tick = requestAnimationFrame(run); };
-      new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) ask(); }, { rootMargin: '20%' }).observe(el);
-      addEventListener('scroll', () => on && ask(), { passive: true }); addEventListener('resize', ask); ask();
+      new IntersectionObserver(e => { on = e[0].isIntersecting; ask(); }, { rootMargin: '20%' }).observe(el);
+      addEventListener('scroll', () => on && ask(), { passive: true });
+      new ResizeObserver(fit).observe(document.body); fit();
     },
   };
 

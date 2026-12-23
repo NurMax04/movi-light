@@ -1,7 +1,7 @@
 <?php defined('ABSPATH') || exit; $cat = movi_url('/katalog/'); ?>
 <section class="day" id="day">
   <div class="day-in">
-    <div class="day-pic"><?php movi_img('day', [560, 941], '(min-width:900px) 60vw,(max-aspect-ratio:9/16) 57vh,100vw', 941, 1672, movi_name(movi_pick('gold-80')[0]->ID ?? 0), 'fetchpriority="high"'); ?><i class="night"></i><i class="glow"></i></div>
+    <?php foreach (['day', 'night'] as $k) { ?><div class="<?php echo $k; ?>-pic"><?php movi_img($k, [560, 941], '(min-width:900px) 60vw,(max-aspect-ratio:9/16) 57vh,100vw', 941, 1672, $k === 'day' ? movi_name(movi_pick('gold-80')[0]->ID ?? 0) : '', $k === 'day' ? 'fetchpriority="high"' : 'fetchpriority="low"'); ?></div><?php } ?>
     <div class="day-say on"><h1><?php movi_e('h1'); ?></h1><p><?php movi_e('say'); ?></p><p class="acts"><a class="btn" href="<?php echo esc_url($cat); ?>"><?php movi_e('go_catalog'); ?></a></p></div>
     <p class="day-say line"><?php movi_e('c_day'); ?></p>
     <p class="day-say line"><?php movi_e('c_night'); ?></p>
@@ -15,7 +15,7 @@
   </div></div>
 </section>
 <section class="touch" id="touch">
-  <div class="t-pic"><?php movi_img('touch', [560, 1122], '100vw', 1122, 1401); ?><div class="t-lit" aria-hidden="true"><?php movi_img('touch', [560, 1122], '100vw', 1122, 1401); ?></div><i></i></div>
+  <div class="t-pic"><?php movi_img('touch', [560, 1122], '100vw', 1122, 1401); ?><canvas class="t-dark" width="256" height="256"></canvas><i class="t-dot"></i></div>
   <div class="t-say"><h2><?php movi_e('c_touch_h'); ?></h2><p><?php movi_e('c_touch_p'); ?></p></div>
 </section>
 <section class="sel">
