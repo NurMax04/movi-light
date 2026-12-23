@@ -5,7 +5,7 @@ const seen = new IntersectionObserver(list => {
   let n = 0;
   for (const e of list) if (e.isIntersecting) {
     seen.unobserve(e.target);
-    setTimeout(() => e.target.classList.add('lit'), 110 * n++);
+    setTimeout(() => e.target.classList.add('lit'), 90 * n++);
   }
 }, { rootMargin: '0px 0px -12% 0px' });
 cards.forEach(c => seen.observe(c));
@@ -24,7 +24,7 @@ const apply = chip => {
   const key = chip.dataset.f;
   let n = 0;
   chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
-  cards.forEach(c => { const ok = key === 'all' || c.dataset.cat === key || (key === 'sale' && 'sale' in c.dataset); c.hidden = !ok; n += ok; });
+  cards.forEach(c => { const ok = key === 'all' || c.dataset.cat === key || (key === 'sale' && 'sale' in c.dataset) || (c.dataset.room || '').split(' ').includes(key); c.hidden = !ok; n += ok; });
   $('#found').textContent = T.found.replace('#', n);
 };
 const filter = chip => {
@@ -32,12 +32,14 @@ const filter = chip => {
   morph(name, () => {
     apply(chip);
     const top = grid.getBoundingClientRect().top;
-    if (top < 0) scrollTo({ top: scrollY + top - 130, behavior: 'instant' });
+    if (top < 0) scrollTo({ top: scrollY + top - $('.top').offsetHeight - $('.chips').offsetHeight, behavior: 'instant' });
     cards.forEach(c => { if (!c.hidden && inView(c)) { seen.unobserve(c); c.classList.add('lit'); } });
   }, name).then(() => cards.forEach(c => { c.style.viewTransitionName = ''; }));
   chip.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 };
 chips.forEach(c => { c.onclick = () => filter(c); });
+// Бөлме есігі: сүзгіні қосып, каталогқа түсіреді
+document.querySelectorAll('.door').forEach(d => { d.onclick = () => { const c = chips.find(x => x.dataset.f === d.dataset.f); apply(c); c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); $('#katalog').scrollIntoView(); }; });
 
 let picked = [];
 try { picked = JSON.parse(localStorage.moviPicked || '[]').filter(id => byId[id]); } catch { }

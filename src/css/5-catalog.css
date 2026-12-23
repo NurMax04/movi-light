@@ -1,0 +1,46 @@
+.catalog{padding-top:52px;--zc:var(--paper)}
+.catalog h2{padding:0 var(--pad)}
+.chips{position:sticky;top:calc(var(--bar) - 1px);z-index:10;margin-top:22px;background:var(--paper);border-block:1px solid var(--ink)}
+.chips ul{display:flex;overflow-x:auto;list-style:none;padding:0;scrollbar-width:none}
+.chips ul::-webkit-scrollbar{display:none}
+.chip{height:50px;padding:0 15px;white-space:nowrap;display:flex;align-items:center;gap:7px;border-right:1px solid var(--ink);transition:background-color .15s}
+.chip small{font-size:13px;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.chip[aria-pressed=true] small{color:var(--aqua);font-weight:400}
+.grid{list-style:none;padding:0 0 1px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:1px}
+.card{position:relative;min-width:0;background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.card[hidden]{display:none}
+.wide{grid-column:span 2}
+.card a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.pic{display:block;position:relative;overflow:hidden;background:#D8D3CD;aspect-ratio:4/5}
+.wide .pic{aspect-ratio:1.6}
+.pic img{width:100%;height:100%;object-fit:cover}
+/* Перде 30° қырмен жоғары ашылады */
+.js .pic::after{content:"";position:absolute;inset:-60% 0;background:var(--deep);transform:skewY(-30deg);transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.js .lit .pic::after{transform:translateY(-112%) skewY(-30deg)}
+.still .pic::after{transition:none!important}
+.name{font-weight:600;line-height:1.2;padding:12px 12px 0}
+.spec{font-size:14px;line-height:1.35;color:var(--soft);padding:4px 12px 12px}
+.price{margin-top:auto;min-height:54px;border-top:1px solid var(--ink);padding:4px 58px 4px 12px;display:flex;flex-direction:column;justify-content:center;font-weight:600;line-height:1.2}
+.price.q{font-weight:400;font-size:14px;color:var(--btn)}
+.price s{font-weight:400;color:var(--soft);font-size:13px}
+.tag{position:absolute;left:0;top:0;z-index:1;background:var(--lamp);color:var(--ink);font-size:14px;font-weight:600;line-height:1;padding:9px 20px 9px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.pick{position:absolute;right:0;bottom:0;width:54px;height:53px;border-left:1px solid var(--ink);display:grid;place-items:center;transition:background-color .15s,color .15s}
+.pick svg{width:19px;height:19px}
+.pick path{transition:transform .3s var(--ease),opacity .15s;transform-origin:center}
+.pick .ok{opacity:0;transform:scale(.4)}
+.pick[aria-pressed=true]{background:var(--btn);color:#fff}
+.pick[aria-pressed=true] .plus{opacity:0;transform:rotate(90deg)}
+.pick[aria-pressed=true] .ok{opacity:1;transform:none}
+.ask{background:var(--ink);color:#fff;box-shadow:0 0 0 1px var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.ask p{font:500 clamp(20px,5.6vw,30px)/1.12 var(--h);letter-spacing:-.02em;padding:16px 12px}
+@media(hover:hover){.chip:not([aria-pressed=true]):hover,.pick:not([aria-pressed=true]):hover{background:var(--lamp)}.pic img{transition:scale .6s var(--ease)}.card a:hover .pic img{scale:1.04}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.catalog{padding-top:96px}.chips{margin-top:40px}.chip{height:60px;padding:0 22px}.grid{grid-template-columns:repeat(4,1fr)}.name{padding:18px 20px 0;font-size:18px}.spec{padding:5px 20px 18px;font-size:15px}.price{padding-left:20px;min-height:62px}.pick{width:62px;height:61px}.ask p{padding:24px 20px}}
+/* Таңдалғандар жолағы */
+.picked{position:fixed;inset:auto 0 0;z-index:30;display:flex;background:var(--night);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.picked.on{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.picked p{margin-right:auto;align-self:center;padding-left:var(--pad);font-weight:600;line-height:1.15}
+.picked .clear{width:58px;display:grid;place-items:center;border-left:1px solid var(--rule)}
+.picked .clear svg{width:18px;height:18px}
+.picked .btn{background:var(--lamp);color:var(--ink)}

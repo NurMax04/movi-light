@@ -2,7 +2,7 @@
 const sheet = $('#sheet');
 let from = null, pushed = false;
 const picture = (id, wide, alt, first) =>
-  `<img src="${BASE}img/c/${id}.webp" srcset="${SRC[id].map(w => `${BASE}img/c/${id}-${w}.avif ${w}w`).join()}" sizes="(min-width:900px) ${wide ? 940 : 480}px,100vw" alt="${alt}"${first ? '' : ' loading="lazy"'}>`;
+  `<img src="${BASE}img/c/${id}.webp" srcset="${SRC[id].map(w => `${BASE}img/c/${id}-${w}.avif ${w}w`).join()}" sizes="(min-width:900px) ${wide ? 1040 : 520}px,100vw" alt="${alt}"${first ? '' : ' loading="lazy"'}>`;
 
 const fillSheet = p => {
   const pics = p.imgs || [p.id];
@@ -10,9 +10,9 @@ const fillSheet = p => {
 <div class="sheet-pics${p.wide ? ' wide' : ''}">${pics.map((id, i) => picture(id, p.wide, p.name, !i)).join('')}</div>
 ${pics.length > 1 ? `<div class="dots">${pics.map((_, i) => `<button type="button" aria-label="${T.photo.replace('#', i + 1)}" aria-current="${!i}"></button>`).join('')}</div>` : ''}</div>
 <div class="sheet-body"><h2 id="sheet-name">${p.name}</h2><p class="price${p.price ? '' : ' q'}">${priceHtml(p)}</p><p class="sheet-text">${p.text}</p>
-${p.params ? `<dl class="params">${p.params.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
+${p.params ? `<dl class="params">${p.params.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
 <a class="sheet-link" href="https://www.instagram.com/p/${p.post}/" target="_blank" rel="noopener">${T.post}</a>
-<div class="sheet-go"><a class="btn btn-main" href="${waLink([p])}" target="_blank" rel="noopener">${p.price ? T.order : T.ask_price}</a><button class="btn btn-line" id="sheet-pick" type="button" data-id="${p.id}"></button></div></div></div>`;
+<div class="sheet-go"><a class="btn fill" href="${waLink([p])}" target="_blank" rel="noopener">${p.price ? T.order : T.ask_price}</a><button class="btn white" id="sheet-pick" type="button" data-id="${p.id}"></button></div></div></div>`;
   $('.sheet-x').onclick = closeSheet;
   $('#sheet-pick').onclick = () => togglePick(p.id);
   const row = $('.sheet-pics'), dots = [...sheet.querySelectorAll('.dots button')];

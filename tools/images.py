@@ -6,7 +6,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / 'tools/raw', ROOT / 'img'
@@ -92,19 +92,42 @@ def one(job):
     return name, done
 
 
-def hero():
-    """Бірінші экран: көкжасыл тасты люстра. Үстіндегі жазу өшіріліп, төбе жоғары созылады."""
-    a = np.asarray(Image.open(RAW / 'DhSmw5pCOWC_s0.jpg').convert('RGB')).astype(float).copy()
-    H, W, _ = a.shape
-    fill(a, 96 / H, 345 / H)
-    up = smooth(a[:40].mean(0), 301)
-    ext = np.repeat(up[None], 280, 0) + np.random.default_rng(2).normal(0, 1.2, (280, W, 3))
-    m = np.linspace(0, 1, 90)[:, None, None]
-    a[:90] = a[:90] * m + up[None] * (1 - m)
-    im = Image.fromarray(np.clip(np.concatenate([ext, a])[:1402], 0, 255).astype('uint8'))
-    for s in (480, 720, 1122): im.resize((s, round(s * 1.25)), Image.LANCZOS).save(OUT / f'hero-{s}.avif', quality=50, speed=4)
-    im.resize((720, 900), Image.LANCZOS).save(OUT / 'hero.webp', quality=74)
-    og = im.crop((0, 560, 1122, 560 + 589)).resize((1200, 630), Image.LANCZOS); og.save(OUT / 'og.jpg', quality=84)
+def gold():
+    """Бірінші экранның люстрасы: алтын каскад фоннан қиылады (мөлдір AVIF, WebP)."""
+    im = Image.open(RAW / 'DhM_8gBorY0.jpg').convert('RGB').crop((120, 200, 820, 980))
+    a = np.asarray(im).astype(float); H, W, _ = a.shape
+
+    def poly(pts, grow):
+        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(pts, fill=255)
+        f = ImageFilter.MaxFilter if grow > 0 else ImageFilter.MinFilter
+        return np.asarray(m.filter(f(2 * abs(grow) + 1))) > 0
+    t = np.linspace(np.pi, 2 * np.pi, 60)
+    drum = [(344 + 296 * np.cos(x), 447 + 86 * np.sin(x)) for x in t] + [(642, 470), (641, 626), (620, 658), (560, 699), (470, 727),
+            (345, 741), (230, 734), (140, 704), (80, 670), (50, 636), (47, 470)]
+    stem = [(303, 34), (397, 34), (382, 80), (366, 100), (364, 310), (368, 362), (326, 362), (328, 310), (334, 100), (318, 80)]
+    outer, inner = poly(drum, 2) | poly(stem, 2), poly(drum, -14)
+    far = (~(poly(drum, 16) | poly(stem, 12))).ravel()
+    yy, xx = np.mgrid[0:H, 0:W]; x, y = xx.ravel() / W, yy.ravel() / H
+    X = np.stack([np.ones(H * W), x, y, x * x, y * y, x * y, y ** 3], 1)
+    bg = np.stack([X @ np.linalg.lstsq(X[far][::7], a[..., c].ravel()[far][::7], rcond=None)[0] for c in range(3)], 1).reshape(H, W, 3)
+    al = np.clip((np.sqrt(((a - bg) ** 2).sum(2)) - 34) / 30, 0, 1)
+    al = np.where(inner, 1, np.where(outer, al, 0))
+    al = np.asarray(Image.fromarray((al * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.7))).astype(float) / 255
+    al = np.where(inner, 1, al); k = al[..., None]
+    col = np.where(k > .05, (a - (1 - k) * bg) / np.maximum(k, .25), a)
+    im = Image.fromarray(np.dstack([col, al * 255]).clip(0, 255).astype('uint8'), 'RGBA').crop((30, 30, 662, 752))
+    for w in (420, 632): im.resize((w, round(w * 722 / 632)), Image.LANCZOS).save(OUT / f'gold-{w}.avif', quality=54, speed=4)
+    im.resize((420, 480), Image.LANCZOS).save(OUT / 'gold.webp', quality=74)
+
+
+def places():
+    """Бөлме таңдайтын үш жолақ пен дүкен ғимараты."""
+    for name, src, x, w in (('kitchen', 'DgZsasCCFR0_s0', .30, .42), ('living', 'Dg7TBtICH1U_s3', .27, .46), ('stairs', 'DhPQmctIDLI', .12, .56)):
+        im = Image.open(RAW / f'{src}.jpg').convert('RGB'); W, H = im.size
+        im = im.crop((round(x * W), 0, round((x + w) * W), H))
+        for s in (260, 520):
+            s = min(s, im.width); im.resize((s, round(s * im.height / im.width)), Image.LANCZOS).save(OUT / f'room-{name}-{260 if s <= 260 else 520}.avif', quality=50, speed=4)
+        im.resize((360, round(360 * im.height / im.width)), Image.LANCZOS).save(OUT / f'room-{name}.webp', quality=70)
     b = Image.open(RAW / 'DgfEiHGM47s.jpg').convert('RGB'); W, H = b.size
     b = b.crop((0, round(H * .1), W, round(H * .1 + W * 1.12)))
     for s in (400, 800): b.resize((s, round(s * 1.12)), Image.LANCZOS).save(OUT / f'store-{s}.avif', quality=50, speed=4)
@@ -116,6 +139,6 @@ if __name__ == '__main__':
     jobs = [(n, v, TALL) for n, v in TALLS.items()] + [(n, v, WIDE) for n, v in WIDES.items()]
     jobs = [j for j in jobs if not pick or j[0] in pick]
     (OUT / 'c').mkdir(parents=True, exist_ok=True)
-    if not pick or 'hero' in pick: hero()
+    if not pick or 'hero' in pick: gold(); places()
     with ProcessPoolExecutor(4) as ex:
         for name, done in ex.map(one, jobs): print(name, done)
